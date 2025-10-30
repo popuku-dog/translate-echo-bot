@@ -34,7 +34,7 @@ def generate_response(user_input: str, to_lang):
                 "schema": TranslatedText.model_json_schema(),
             },
         },
-        model="gpt-oss-120b",
+        model=os.getenv("MODEL"),
         max_completion_tokens=20000,
         reasoning_effort="low",
         temperature=0.7,

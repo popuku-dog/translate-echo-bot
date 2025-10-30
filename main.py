@@ -23,6 +23,8 @@ from database import (
 from llm import generate_response, parse_response
 from enums import Language, LANGUAGE_TO_FLAG, LANGUAGE_TO_SET_MESSAGE
 import os
+from cerebras.cloud.sdk import RateLimitError
+from google_translate import translate_text
 
 # Replace with your actual Channel Access Token and Channel Secret
 CHANNEL_ACCESS_TOKEN = os.getenv("LINE_CHANNEL_ACCESS_TOKEN")
@@ -148,13 +150,17 @@ def handle_message(event):
             for _, lang in other_user_langs.items():
                 if lang == current_user_lang:
                     continue
-
-                llm_response = generate_response(text, lang)
-                translation = parse_response(llm_response)
+                try:
+                    llm_response = generate_response(text, lang)
+                    translation = parse_response(llm_response)
+                    translated_text = translation.translated_text
+                except RateLimitError:
+                    print("Rate limit, trying google translate")
+                    translated_text = translate_text(text, target_language=lang)
 
                 messages.append(
                     TextMessage(
-                        text=f"{LANGUAGE_TO_FLAG[Language(lang)]} {translation.translated_text}",
+                        text=f"{LANGUAGE_TO_FLAG[Language(lang)]} {translated_text}",
                         quoteToken=quote_token,
                     )
                 )

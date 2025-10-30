@@ -18,6 +18,21 @@ class Language(str, Enum):
     ITALIAN = "italian"
 
 
+language_code_map = {
+    Language.ENGLISH: "en",
+    Language.SPANISH: "es",
+    Language.FRENCH: "fr",
+    Language.GERMAN: "de",
+    Language.CHINESE_TRADITIONAL: "zh-TW",
+    Language.VIETNAMESE: "vi",
+    Language.JAPANESE: "ja",
+    Language.KOREAN: "ko",
+    Language.INDONESIAN: "id",
+    Language.RUSSIAN: "ru",
+    Language.ITALIAN: "it",
+}
+
+
 class FlagEmoji(str, Enum):
     def __str__(self):
         return self.value
