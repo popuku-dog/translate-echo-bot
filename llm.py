@@ -36,7 +36,6 @@ def generate_response(user_input: str, to_lang):
         },
         model=os.getenv("MODEL"),
         max_completion_tokens=20000,
-        reasoning_effort="low",
         temperature=0.7,
         top_p=0.8,
     )
